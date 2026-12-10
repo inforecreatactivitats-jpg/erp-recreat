@@ -36,10 +36,10 @@ function Shell() {
     <div className="shell">
       <header className="topbar">
         <button className="icon menu" onClick={() => setOpen(!open)} aria-label="Menú">☰</button>
-        <div className="brand">Recrea't <small>ERP</small></div>
+        <div className="brand"><img src="/logo-blanc.png" alt="Recrea't" /><small>ERP</small></div>
       </header>
       <aside className={open ? 'open' : ''}>
-        <div className="brand">Recrea't <small>ERP</small></div>
+        <div className="brand"><img src="/logo-blanc.png" alt="Recrea't" /><small>ERP</small></div>
         <nav>
           {nav('/', 'Inici')}
           {att && <div className="nav-group">Assistència</div>}

@@ -24,7 +24,7 @@ export default function Login() {
   return (
     <div className="login">
       <form onSubmit={login}>
-        <div className="brand big">Recrea't <small>ERP</small></div>
+        <div className="brand big"><img src="/logo.png" alt="Recrea't" /><div className="muted">Espai intern</div></div>
         <label><span>Correu</span><input type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} /></label>
         <label><span>Contrasenya</span><input type="password" required autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} /></label>
         <ErrorMsg error={error} />
