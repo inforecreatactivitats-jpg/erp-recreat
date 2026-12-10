@@ -12,6 +12,9 @@ export default function Schools() {
         { key: 'contact_name', label: 'Persona de contacte' },
         { key: 'contact_email', label: 'Correu de contacte', type: 'email' },
         { key: 'contact_phone', label: 'Telèfon de contacte', type: 'tel' },
+        { key: 'billing_type', label: 'Tipus de cobrament', type: 'select', options: [
+          { value: 'gir_families', label: 'Gir a famílies' }, { value: 'factura', label: 'Factura a escola/AFA/Ajuntament' }, { value: 'altres', label: 'Altres' }] },
+        { key: 'vat_rate', label: '% IVA', type: 'number', help: '0 si està exempt' },
         { key: 'notes', label: 'Notes', type: 'textarea' },
         { key: 'active', label: 'Activa', type: 'checkbox' },
       ]}

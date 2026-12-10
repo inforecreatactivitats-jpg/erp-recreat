@@ -14,11 +14,13 @@ export interface School {
   id: string; name: string; town: string | null; zone: string | null
   contact_name: string | null; contact_email: string | null; contact_phone: string | null
   notes: string | null; active: boolean
+  billing_type?: string | null; vat_rate?: number | null
 }
 export interface Monitor {
   id: string; full_name: string; email: string | null; phone: string | null; dni: string | null
   birth_date: string | null; address: string | null; iban: string | null; ss_number: string | null
   zone: string | null; status: string; notes: string | null
+  hourly_rate?: number | null; pay_mode?: string | null; start_date?: string | null
 }
 export interface Activity {
   id: string; school_id: string; name: string; kind: string; course: string

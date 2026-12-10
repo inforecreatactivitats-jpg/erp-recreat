@@ -27,6 +27,7 @@ interface Props<T extends { id: string }> {
   fields: Field[]
   columns: Column<T>[]
   orderBy?: string
+  ascending?: boolean
   search?: (row: T) => string
   filters?: ReactNode
   applyFilters?: (row: T) => boolean
@@ -47,7 +48,7 @@ export default function CrudPage<T extends { id: string }>(p: Props<T>) {
 
   const load = async () => {
     setLoading(true)
-    const { data, error } = await supabase.from(p.table).select(p.select ?? '*').order(p.orderBy ?? 'created_at')
+    const { data, error } = await supabase.from(p.table).select(p.select ?? '*').order(p.orderBy ?? 'created_at', { ascending: p.ascending ?? true })
     if (error) setError(error.message)
     setRows((data ?? []) as unknown as T[])
     setLoading(false)

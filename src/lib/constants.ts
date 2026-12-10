@@ -9,10 +9,10 @@ export const MODULES: { key: string; label: string; soon?: boolean }[] = [
   { key: 'monitors', label: 'Monitors' },
   { key: 'alumnes', label: 'Alumnes i inscripcions' },
   { key: 'assistencia', label: 'Assistència' },
-  { key: 'visites', label: 'Visites i avaluacions', soon: true },
-  { key: 'tasques', label: 'Tasques de coordinació', soon: true },
-  { key: 'tresoreria', label: 'Tresoreria i cobraments', soon: true },
-  { key: 'nomines', label: 'Nòmines i substitucions', soon: true },
+  { key: 'visites', label: 'Visites i avaluacions' },
+  { key: 'tasques', label: 'Tasques de coordinació' },
+  { key: 'tresoreria', label: 'Tresoreria i cobraments' },
+  { key: 'nomines', label: 'Nòmines i substitucions' },
 ]
 
 export const WEEKDAYS = ['', 'Dl', 'Dt', 'Dc', 'Dj', 'Dv', 'Ds', 'Dg']
@@ -32,3 +32,24 @@ export const fmtDate = (iso: string) => {
   return `${d}/${m}/${y}`
 }
 export const hhmm = (t?: string | null) => (t ? t.slice(0, 5) : '')
+
+// Criteris d'avaluació de les visites (mateixos que el "Resum visites monitors")
+export const CRITERIA: { key: string; label: string }[] = [
+  { key: 'puntualitat', label: 'Puntualitat i preparació' },
+  { key: 'iniciativa', label: 'Iniciativa i actitud activa' },
+  { key: 'lideratge', label: 'Lideratge i control del grup' },
+  { key: 'tracte', label: 'Tracte, empatia i motivació' },
+  { key: 'programacio', label: 'Programació i gestió del temps' },
+  { key: 'explicacions', label: 'Explicacions i comunicació' },
+  { key: 'catala', label: 'Vocabulari i ús del català' },
+  { key: 'participacio', label: 'Participació dels infants' },
+  { key: 'conflictes', label: 'Gestió de conflictes' },
+  { key: 'organitzacio', label: 'Organització i material' },
+]
+export const SCORE_MAX = 10
+
+export const DOC_KINDS: Record<string, string> = {
+  contracte: 'Contracte', normativa: 'Normativa interna', dades_personals: 'Fitxa de dades personals',
+  delictes_sexuals: 'Certificat delictes sexuals', titulacio: 'Titulació', proteccio_dades: 'Protecció de dades', altres: 'Altres',
+}
+export const REQUIRED_DOCS = ['contracte', 'normativa', 'delictes_sexuals', 'proteccio_dades']

@@ -41,6 +41,7 @@ export default function Activities() {
         { key: 'end_date', label: 'Data de final', type: 'date' },
         { key: 'groups', label: 'Grups / cursos', help: 'Ex.: 3r a 6è' },
         { key: 'price_month', label: 'Preu mensual (€)', type: 'number' },
+        { key: 'price_day', label: 'Preu per dia esporàdic (€)', type: 'number', help: 'Acollides: preu per als que venen dies solts' },
         { key: 'schedule_text', label: 'Horari (text lliure)', full: true },
         { key: 'notes', label: 'Notes', type: 'textarea' },
         { key: 'active', label: 'Activa', type: 'checkbox' },

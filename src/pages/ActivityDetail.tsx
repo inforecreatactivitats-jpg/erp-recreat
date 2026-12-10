@@ -207,6 +207,7 @@ function EnrollModal({ activity, enrolled, onClose, onSaved }: { activity: Activ
   const [nw, setNw] = useState({ first_name: '', last_name: '', grade: '', phones: '', guardian_name: '', allergies: '' })
   const [weekdays, setWeekdays] = useState<number[]>(activity.weekdays)
   const [startDate, setStartDate] = useState(toISO(new Date()))
+  const [billing, setBilling] = useState('mensual')
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
@@ -224,7 +225,7 @@ function EnrollModal({ activity, enrolled, onClose, onSaved }: { activity: Activ
     }
     if (!sid) return setError('Tria un alumne')
     const sameDays = weekdays.length === activity.weekdays.length && weekdays.every((d) => activity.weekdays.includes(d))
-    const { error } = await supabase.from('enrollments').insert({ activity_id: activity.id, student_id: sid, start_date: startDate, weekdays: sameDays ? null : weekdays })
+    const { error } = await supabase.from('enrollments').insert({ activity_id: activity.id, student_id: sid, start_date: startDate, weekdays: sameDays ? null : weekdays, billing_mode: billing })
     if (error) setError(error.message); else onSaved()
   }
 
@@ -255,6 +256,10 @@ function EnrollModal({ activity, enrolled, onClose, onSaved }: { activity: Activ
         )}
         <label className="full"><span>Dies que hi va</span><WeekdayPicker value={weekdays} onChange={setWeekdays} /></label>
         <label><span>Data d'alta</span><input type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} /></label>
+        <label><span>Cobrament</span>
+          <select value={billing} onChange={(e) => setBilling(e.target.value)}>
+            <option value="mensual">Quota mensual</option><option value="esporadic">Esporàdic (per dia assistit)</option><option value="gratuit">No es cobra</option>
+          </select></label>
         <ErrorMsg error={error} />
         <div className="form-actions full"><span style={{ flex: 1 }} /><button type="button" onClick={onClose}>Cancel·lar</button><button className="primary">Inscriure</button></div>
       </form>
